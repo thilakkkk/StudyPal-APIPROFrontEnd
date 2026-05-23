@@ -1,0 +1,67 @@
+<nav class="navbar navbar-dark bg-primary">
+  <div class="container">
+    <button class="btn btn-outline-light btn-sm" (click)="goBack()">
+      ← Back
+    </button>
+    <span class="navbar-brand mx-auto">💬 Chat with Document</span>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="row">
+    <!-- Ask Question -->
+    <div class="col-md-12 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5>Ask a Question</h5>
+          <div class="input-group">
+            <input type="text"
+                   class="form-control"
+                   [(ngModel)]="question"
+                   placeholder="Type your question here..."
+                   (keyup.enter)="askQuestion()" />
+            <button class="btn btn-primary"
+                    (click)="askQuestion()"
+                    [disabled]="loading">
+              {{ loading ? 'Thinking...' : 'Ask' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Latest Answer -->
+    <div class="col-md-12 mb-4" *ngIf="answer">
+      <div class="card shadow-sm border-primary">
+        <div class="card-header bg-primary text-white">
+          Latest Answer
+        </div>
+        <div class="card-body">
+          <p>{{ answer }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat History -->
+    <div class="col-md-12">
+      <h5>Chat History</h5>
+      <div *ngIf="history.length === 0" class="alert alert-info">
+        No questions asked yet. Ask your first question above!
+      </div>
+      <div class="card mb-3 shadow-sm"
+           *ngFor="let chat of history">
+        <div class="card-body">
+          <p class="fw-bold text-primary">
+            Q: {{ chat.question }}
+          </p>
+          <p class="text-dark">
+            A: {{ chat.answer }}
+          </p>
+          <small class="text-muted">
+            {{ chat.askedAt | date:'medium' }}
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

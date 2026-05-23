@@ -1,0 +1,32 @@
+<p>login works!</p>
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h4>StudyPal Pro</h4>
+          <p class="mb-0">Login to your account</p>
+        </div>
+        <div class="card-body">
+          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control"
+                   [(ngModel)]="email" placeholder="Enter email" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control"
+                   [(ngModel)]="password" placeholder="Enter password" />
+          </div>
+          <button class="btn btn-primary w-100" (click)="onLogin()">
+            Login
+          </button>
+          <div class="text-center mt-3">
+            <a routerLink="/register">Don't have an account? Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
